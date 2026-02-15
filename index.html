@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Викторина по картам Таро</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Neucha&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Экран выбора режима -->
+    <section id="screen-welcome" class="screen active">
+      <h1 class="title">Викторина по картам Таро</h1>
+      <p class="subtitle">Выберите режим игры</p>
+      <div class="mode-buttons">
+        <button type="button" class="mode-btn" data-count="10">Быстрая (10 карт)</button>
+        <button type="button" class="mode-btn" data-count="25">Обычная (25 карт)</button>
+        <button type="button" class="mode-btn" data-count="35">Супер игра (35 карт)</button>
+      </div>
+    </section>
+
+    <!-- Экран викторины -->
+    <section id="screen-quiz" class="screen">
+      <p id="progress" class="progress" aria-live="polite">Карта 1 из 10</p>
+      <div class="quiz-layout">
+        <div class="card-wrapper">
+          <div id="card-3d" class="card-3d">
+            <div class="card-face card-back">
+              <img id="card-back-img" src="" alt="" width="200" height="300">
+            </div>
+            <div class="card-face card-front">
+              <img id="card-front-img" src="" alt="" width="200" height="300">
+            </div>
+          </div>
+        </div>
+        <h2 id="card-name" class="card-name"></h2>
+        <p class="question-label">Выберите значение карты:</p>
+        <div id="answers" class="answers"></div>
+        <div id="result-block" class="result-block hidden">
+          <div id="card-description" class="card-description"></div>
+          <button type="button" id="btn-next" class="btn-next">Следующий вопрос</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Финальный экран -->
+    <section id="screen-final" class="screen">
+      <div id="final-content" class="final-content"></div>
+      <button type="button" id="btn-restart" class="btn-restart">Начать заново</button>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
